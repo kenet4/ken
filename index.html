@@ -1,1 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Main">
+      <a href="#home" class="logo"></a>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
+      </button>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO (bento grid) ============ -->
+    <div class="hero-wrap" id="home">
+      <section class="bento container">
+
+        <div class="tile navy b-main fade-item">
+          <p class="hello">Hi, I’m Kenneth Mark Ingente</p>
+          <h1>Computer Engineering Student</h1>
+          <p class="lead">I enjoy working with computer hardware, exploring software, and learning about computer networking. I like building, troubleshooting, and understanding how computer systems work.</p>
+          <div class="btn-row">
+            <a href="#projects" class="btn btn-light">View my projects</a>
+            <a href="#contact" class="btn btn-ghost">Contact me</a>
+          </div>
+        </div>
+
+        <!-- Profile: just a big circle (no tile/background behind it) -->
+        <aside class="b-profile fade-item">
+          <div class="avatar">
+            <img src="ken.jpg" alt="Kenneth Mark Ingente">
+          </div>
+        </aside>
+
+        <a href="#certificates" class="tile stat fade-item"><strong>7</strong><span>Cisco certificates</span></a>
+        <a href="#projects" class="tile stat fade-item"><strong>3</strong><span>Hardware projects</span></a>
+        <a href="#skills" class="tile stat fade-item"><strong>4</strong><span>Skill areas</span></a>
+
+      </section>
+    </div>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section container" id="about">
+      <h2 class="section-title fade-item">About me</h2>
+      <div class="about-grid">
+        <p class="about-intro fade-item">I’m a dedicated Computer Engineering student with knowledge in embedded systems, hardware and software development, and basic computer networking. I like taking on challenges, learning new technologies, and contributing to a team.</p>
+
+        <div class="fade-item">
+          <h3 class="edu-title">Education</h3>
+          <dl class="facts">
+            <div>
+              <dt>College</dt>
+              <dd><strong>Bachelor of Science in Computer Engineering</strong><span>Southern Leyte State University</span><span class="address">Sogod, Southern Leyte</span></dd>
+            </div>
+            <div>
+              <dt>Senior High School</dt>
+              <dd><strong>Science, Technology, Engineering, and Mathematics (STEM)</strong><span>Saint Thomas Aquinas College</span><span class="address">Sogod, Southern Leyte</span></dd>
+            </div>
+          </dl>
+          <h3 class="edu-title">Coursework</h3>
+          <ul class="tags"><li>Microprocessors</li><li>Embedded Systems</li><li>Internet of Things</li><li>Digital Logic Design</li><li>Networking</li><li>Software Programming</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section container" id="projects">
+      <h2 class="section-title fade-item">Projects</h2>
+      <div class="project-grid">
+        <article class="tile project fade-item">
+          <div class="thumb-wrap"><img class="thumb-img" src="linefrobot.jpg" alt="Line-following robot" loading="lazy"></div>
+          <div class="card-body">
+            <h3>Line-Following Robot</h3>
+            <p>An autonomous robot built with Arduino, motor drivers and IR sensor arrays for precise line tracking.</p>
+          </div>
+        </article>
+        <article class="tile project fade-item">
+          <div class="thumb-wrap"><img class="thumb-img" src="sumobot.jpg" alt="Autonomous sumobot" loading="lazy"></div>
+          <div class="card-body">
+            <h3>Autonomous Sumobot</h3>
+            <p>A team-built competition robot with sensors and motor drivers for detecting opponents and moving around the arena.</p>
+          </div>
+        </article>
+        <article class="tile project fade-item">
+          <div class="thumb-wrap"><img class="thumb-img" src="petfeeder.jpg" alt="IoT automated pet feeder" loading="lazy"></div>
+          <div class="card-body">
+            <h3>IoT Automated Pet Feeder</h3>
+            <p>A Wi-Fi connected feeder with sensors and a simple interface for remote scheduling and automatic food dispensing.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS (list rows) ============ -->
+    <section class="section container" id="skills">
+      <h2 class="section-title fade-item">Skills</h2>
+      <ul class="skill-list">
+        <li class="skill-row fade-item"><h3>Programming</h3><ul class="tags"><li>Python</li><li>C / C++</li><li>Git &amp; version control</li><li>MySQL</li></ul></li>
+        <li class="skill-row fade-item"><h3>Hardware &amp; embedded</h3><ul class="tags"><li>Arduino</li><li>ESP32</li><li>IoT systems</li><li>Circuit assembly</li><li>Soldering</li><li>Sensors</li></ul></li>
+        <li class="skill-row fade-item"><h3>Networking</h3><ul class="tags"><li>Cisco Packet Tracer</li><li>Network configuration</li><li>IP addressing</li><li>Connectivity</li><li>Device communication</li></ul></li>
+        <li class="skill-row fade-item"><h3>Working with people</h3><ul class="tags"><li>Teamwork</li><li>Technical documentation</li><li>Problem solving</li><li>Project assistance</li><li>Communication</li></ul></li>
+      </ul>
+    </section>
+
+    <!-- ============ CERTIFICATES (click to view) ============ -->
+    <section class="section container" id="certificates">
+      <h2 class="section-title fade-item">Certificates</h2>
+      <div class="cert-carousel fade-item">
+        <ul class="cert-grid" id="cert-track">
+          <li class="cert"><button type="button" class="cert-open" data-title="Networking Support and Security"><img src="nss.png" alt="Networking Support and Security certificate" loading="lazy"></button><div class="cert-info"><h3>Networking Support and Security</h3><p>Cisco Networking Academy &middot; Sep 27, 2026</p></div></li>
+          <li class="cert"><button type="button" class="cert-open" data-title="Introduction to IoT"><img src="ito.png" alt="Introduction to IoT certificate" loading="lazy"></button><div class="cert-info"><h3>Introduction to IoT</h3><p>Cisco Networking Academy &middot; Sep 23, 2026</p></div></li>
+          <li class="cert"><button type="button" class="cert-open" data-title="Digital Awareness"><img src="da.png" alt="Digital Awareness certificate" loading="lazy"></button><div class="cert-info"><h3>Digital Awareness</h3><p>Cisco Networking Academy &middot; Sep 23, 2026</p></div></li>
+          <li class="cert"><button type="button" class="cert-open" data-title="Introduction to Modern AI"><img src="itmai.png" alt="Introduction to Modern AI certificate" loading="lazy"></button><div class="cert-info"><h3>Introduction to Modern AI</h3><p>Cisco Networking Academy &middot; Sep 23, 2026</p></div></li>
+          <li class="cert"><button type="button" class="cert-open" data-title="Introduction to Cyber Security"><img src="ics.png" alt="Introduction to Cyber Security certificate" loading="lazy"></button><div class="cert-info"><h3>Introduction to Cyber Security</h3><p>Cisco Networking Academy &middot; May 6, 2026</p></div></li>
+          <li class="cert"><button type="button" class="cert-open" data-title="Computer Hardware Basics"><img src="chb.png" alt="Computer Hardware Basics certificate" loading="lazy"></button><div class="cert-info"><h3>Computer Hardware Basics</h3><p>Cisco Networking Academy &middot; Oct 4, 2026</p></div></li>
+          <li class="cert"><button type="button" class="cert-open" data-title="CyberSecurity Analyst"><img src="cbsecAnalyst.png" alt="CyberSecurity Analyst certificate" loading="lazy"></button><div class="cert-info"><h3>CyberSecurity Analyst</h3><p>Cisco Networking Academy &middot; Oct 4, 2026</p></div></li>
+        </ul>
+        <div class="cert-controls">
+          <button type="button" class="cert-arrow" id="cert-prev" aria-label="Previous certificates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button type="button" class="cert-arrow" id="cert-next" aria-label="Next certificates"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+
+      <dialog class="lightbox" id="lightbox" aria-label="Certificate preview">
+        <button type="button" class="lightbox-close" aria-label="Close preview">&times;</button>
+        <img src="" alt="" id="lightbox-img">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+      </dialog>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section container" id="contact">
+      <div class="tile navy contact-tile fade-item">
+        <h2 class="section-title">Contact</h2>
+        <p>Feel free to reach out through any of these.</p>
+        <ul class="contact-links">
+          <li>
+            <a href="mailto:kennethingente15@gmail.com">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M3 6l9 7 9-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              kennethingente15@gmail.com
+            </a>
+          </li>
+          <li>
+            <a href="https://www.facebook.com/k.n0rr1/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z" fill="currentColor"/></svg>
+              Facebook
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#home" class="logo"></a>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#certificates">Certificates</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+      <p>&copy; <span id="year">2026</span> Kenneth Mark Ingente. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
